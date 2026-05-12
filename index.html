@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iMessage Exporter — your conversations, as Markdown</title>
+  <meta name="description" content="A native macOS app that exports your iMessage conversations as clean Markdown files. Runs locally — nothing leaves your Mac.">
+
+  <!-- Open Graph / social -->
+  <meta property="og:title" content="iMessage Exporter — your conversations, as Markdown">
+  <meta property="og:description" content="A native macOS app that exports your iMessage conversations as clean Markdown files. Runs locally — nothing leaves your Mac.">
+  <meta property="og:type" content="website">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <p class="eyebrow">macOS · free · privacy-first</p>
+    <h1>Your iMessage history,<br>as Markdown.</h1>
+    <p class="lede">
+      A small Mac app that reads your local Messages database and exports
+      any conversation as a clean, dated Markdown file — ready for note
+      apps, search, or feeding to an LLM. Nothing leaves your machine.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/rcclayton/imessage-exporter-site/releases/download/v0.1.0/iMessageExporter-0.1.0.dmg">
+        <span class="btn-line-1">Download for macOS</span>
+        <span class="btn-line-2">v0.1.0 · Universal · ~750 KB</span>
+      </a>
+      <a class="btn btn-ghost" href="#setup">First-time setup &rarr;</a>
+    </div>
+    <p class="micro">Requires macOS 14 (Sonoma) or later · Apple Silicon &amp; Intel</p>
+  </div>
+</header>
+
+<section class="features">
+  <div class="container">
+    <div class="feature-grid">
+
+      <div class="feature">
+        <h3>Local-only</h3>
+        <p>
+          Reads <code>~/Library/Messages/chat.db</code> directly on your Mac.
+          No iCloud upload, no server, no analytics. Your conversations
+          stay yours.
+        </p>
+      </div>
+
+      <div class="feature">
+        <h3>Real names</h3>
+        <p>
+          Uses your Contacts to replace <code>+15551234567</code>
+          with <em>Mom</em> — in titles, sender lines, file names,
+          and YAML metadata.
+        </p>
+      </div>
+
+      <div class="feature">
+        <h3>LLM-friendly Markdown</h3>
+        <p>
+          One <code>.md</code> file per conversation. YAML frontmatter
+          with participants and date range. Messages grouped by day,
+          with tapbacks and attachments rendered inline.
+        </p>
+      </div>
+
+      <div class="feature">
+        <h3>Signed &amp; notarized</h3>
+        <p>
+          Distributed as a notarized DMG signed with an Apple Developer ID.
+          No "unidentified developer" warning, no Gatekeeper friction.
+        </p>
+      </div>
+
+      <div class="feature">
+        <h3>Universal binary</h3>
+        <p>
+          Builds for both Apple Silicon and Intel. Tiny — the whole app
+          is under one megabyte.
+        </p>
+      </div>
+
+      <div class="feature">
+        <h3>Open by request</h3>
+        <p>
+          Built by <a href="https://github.com/rcclayton">Ryan Clayton</a>
+          for personal use. Bug reports and ideas welcome via
+          <a href="https://github.com/rcclayton/imessage-exporter-site/issues">issues</a>.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="setup" id="setup">
+  <div class="container">
+    <h2>First-time setup</h2>
+    <p class="section-lede">
+      About a minute, mostly granting macOS permissions.
+    </p>
+
+    <ol class="steps">
+
+      <li>
+        <span class="step-num">1</span>
+        <div>
+          <h3>Download &amp; install</h3>
+          <p>
+            <a class="inline-link" href="https://github.com/rcclayton/imessage-exporter-site/releases/download/v0.1.0/iMessageExporter-0.1.0.dmg">Download the DMG</a>,
+            open it, and drag <strong>iMessageExporter</strong> to your
+            Applications folder. Eject the DMG when you're done.
+          </p>
+        </div>
+      </li>
+
+      <li>
+        <span class="step-num">2</span>
+        <div>
+          <h3>Grant Full Disk Access</h3>
+          <p>
+            Open the app from Applications. You'll see a screen explaining
+            that macOS needs to let it read the Messages database. Click
+            <strong>Open Full Disk Access Settings</strong>, then turn the
+            <strong>iMessageExporter</strong> toggle on. Quit and reopen
+            the app.
+          </p>
+          <p class="why">
+            <em>Why this is needed: </em>
+            iMessage Exporter reads your local Messages SQLite file. macOS
+            considers everything in <code>~/Library/Messages/</code>
+            protected and asks you to grant access explicitly — the same
+            permission Time Machine and backup apps use.
+          </p>
+        </div>
+      </li>
+
+      <li>
+        <span class="step-num">3</span>
+        <div>
+          <h3>Allow Contacts (optional, recommended)</h3>
+          <p>
+            On first launch you'll see a Contacts prompt. Allow it so the
+            app can replace phone numbers and emails with real names. If
+            you skip it, your exports will still work — they'll just show
+            raw handles.
+          </p>
+        </div>
+      </li>
+
+      <li>
+        <span class="step-num">4</span>
+        <div>
+          <h3>Export</h3>
+          <p>
+            Pick conversations from the sidebar (use search or
+            <strong>Select All</strong> to grab many at once), click
+            <strong>Export Selected</strong>, choose a folder. The app
+            writes one Markdown file per conversation, named after the
+            person or group.
+          </p>
+        </div>
+      </li>
+
+    </ol>
+  </div>
+</section>
+
+<section class="format">
+  <div class="container">
+    <h2>What an export looks like</h2>
+    <p class="section-lede">
+      Plain Markdown. YAML frontmatter on top, messages grouped by day.
+    </p>
+    <pre class="sample"><code>---
+title: Mom
+participants:
+  - Mom &lt;+17655551234&gt;
+message_count: 1984
+date_range: 2013-07-07 → 2026-05-11
+---
+
+# Mom
+
+## 2024-12-25
+
+**Mom** (10:14 AM): Merry Christmas!! 🎄
+**Ryan** (10:15 AM): Merry Christmas Mom 💚
+**Mom** (10:15 AM): [attachment: christmas_tree.jpg]
+
+## 2024-12-31
+...
+</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>iMessage Exporter</h4>
+        <p class="footer-blurb">
+          A small Mac utility by Ryan Clayton.
+        </p>
+      </div>
+      <div>
+        <h4>Project</h4>
+        <ul>
+          <li><a href="https://github.com/rcclayton/imessage-exporter-site/releases/latest">Latest release</a></li>
+          <li><a href="https://github.com/rcclayton/imessage-exporter-site/issues">Report an issue</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Privacy</h4>
+        <p class="footer-blurb">
+          No analytics. No telemetry. No network calls. The app reads
+          your local Messages database on your Mac, writes Markdown to
+          a folder you pick, and that's it.
+        </p>
+      </div>
+    </div>
+    <p class="footer-fineprint">
+      &copy; 2026 Ryan Clayton Productions. iMessage and macOS are
+      trademarks of Apple Inc. This app is not affiliated with Apple.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
